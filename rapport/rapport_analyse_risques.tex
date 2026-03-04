@@ -1,0 +1,1256 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{amssymb}
+\usepackage{eurosym}
+\usepackage{multirow}
+\usepackage{colortbl}
+
+% ============================================================
+% CONFIGURATION
+% ============================================================
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+% Couleurs
+\definecolor{hepiaRed}{RGB}{200, 30, 50}
+\definecolor{darkblue}{RGB}{0, 51, 102}
+\definecolor{riskExtreme}{RGB}{220, 53, 69}
+\definecolor{riskHigh}{RGB}{255, 145, 0}
+\definecolor{riskMedium}{RGB}{255, 193, 7}
+\definecolor{riskLow}{RGB}{40, 167, 69}
+
+% Hyperref configuration
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    urlcolor=darkblue,
+    citecolor=darkblue,
+    pdftitle={Analyse de Risques SI - Superinfo},
+    pdfauthor={HEPIA - Cours EGR},
+    pdfsubject={Gestion et Evaluation des Risques},
+    bookmarks=true,
+    bookmarksnumbered=true
+}
+
+% En-tête et pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Superinfo -- Analyse de Risques SI}}
+\fancyhead[R]{\small\textit{EGR 2025}}
+\fancyfoot[C]{\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Style des sections
+\titleformat{\section}
+    {\normalfont\Large\bfseries\color{darkblue}}
+    {\thesection}{1em}{}
+\titleformat{\subsection}
+    {\normalfont\large\bfseries\color{darkblue}}
+    {\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+    {\normalfont\normalsize\bfseries}
+    {\thesubsubsection}{1em}{}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+% PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    {\Large\textbf{GESTION ET ÉVALUATION DES RISQUES}}\\[0.3cm]
+    {\large HEPIA -- Genève}\\[0.3cm]
+    {\small Haute école du paysage, d'ingénierie et d'architecture}
+
+    \vspace{1.5cm}
+
+    \rule{\textwidth}{1.5pt}\\[0.5cm]
+    {\Huge\textbf{ANALYSE DE RISQUES}}\\[0.2cm]
+    {\Huge\textbf{SYSTÈMES D'INFORMATION}}\\[0.5cm]
+    \rule{\textwidth}{1.5pt}
+
+    \vspace{1cm}
+
+    {\LARGE\textbf{Entreprise Superinfo}}\\[0.3cm]
+    {\Large Services informatiques et hébergement cloud}
+
+    \vspace{2cm}
+
+    \begin{tabular}{@{}ll@{}}
+        \textbf{Auteurs :} & Khalil El Ajeri \\
+                          & Yassin El Hakouni \\
+                          & Navid Elmi \\
+                          & Riad Hyseni \\
+                          & Samy Salhaoui \\[0.5cm]
+        \textbf{Cours :} & Gestion et Évaluation des Risques (EGR) \\[0.3cm]
+        \textbf{Année académique :} & 2025-2026 \\[0.5cm]
+        \textbf{Contexte :} & Mini-projet -- Analyse de risques SI \\[0.3cm]
+        \textbf{Méthodologie :} & Démarche IDEAL® \\[0.5cm]
+        \textbf{Date de rendu :} & 07 janvier 2026 \\
+    \end{tabular}
+
+    \vfill
+
+    {\small\textit{Document confidentiel -- Usage académique}}
+
+\end{titlepage}
+
+% ============================================================
+% TABLE DES MATIÈRES
+% ============================================================
+\setcounter{tocdepth}{2}
+\tableofcontents
+\newpage
+
+% ============================================================
+% SECTION 1 : INTRODUCTION
+% ============================================================
+\section{Introduction}
+
+\subsection{Contexte de l'entreprise}
+
+Superinfo est une entreprise genevoise de 10 collaborateurs spécialisée dans les services informatiques. Son offre comprend :
+
+\begin{itemize}
+    \item \textbf{Hébergement cloud} : solutions standard et haute disponibilité
+    \item \textbf{Hébergement de sites web} : serveurs dédiés et mutualisés
+    \item \textbf{Design de sites web} : création et refonte
+    \item \textbf{Soutien e-commerce} : intégration de solutions de vente en ligne
+\end{itemize}
+
+\subsection{Données financières}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Valeur} \\
+\midrule
+Chiffre d'affaires annuel & 2'300'000 CHF \\
+Coût moyen par employé & 180'000 CHF/an \\
+Loyers mensuels & 10'000 CHF \\
+Budget infrastructure IT & 200'000 CHF/an \\
+\bottomrule
+\end{tabular}
+\caption{Données financières de Superinfo}
+\end{table}
+
+\subsection{Infrastructure existante}
+
+L'entreprise dispose de locaux à Genève comprenant :
+\begin{itemize}
+    \item Un bureau administratif (2 postes)
+    \item Un openspace créatif (jusqu'à 10 postes)
+    \item Un openspace de production (jusqu'à 10 postes)
+    \item Une salle serveurs au sous-sol
+\end{itemize}
+
+Le télétravail est fortement encouragé avec des solutions VPN déployées.
+
+\subsection{Objectifs de l'analyse}
+
+Cette analyse de risques vise à :
+\begin{enumerate}
+    \item Identifier les menaces pesant sur les systèmes d'information
+    \item Évaluer l'impact et la probabilité de chaque risque
+    \item Proposer des mesures de mitigation adaptées
+    \item Concevoir une infrastructure résiliente et sécurisée
+\end{enumerate}
+
+% ============================================================
+% SECTION 2 : MÉTHODOLOGIE
+% ============================================================
+\section{Méthodologie}
+
+\subsection{Démarche IDEAL®}
+
+Notre analyse suit la démarche IDEAL® (Identifier, Décrire, Évaluer, Agir, Lister) :
+
+\begin{enumerate}
+    \item \textbf{Identifier} : Recensement des actifs critiques et des menaces potentielles
+    \item \textbf{Décrire} : Documentation des scénarios d'incidents
+    \item \textbf{Évaluer} : Cotation selon les échelles DSO (Détectabilité, Sévérité, Occurrence)
+    \item \textbf{Agir} : Définition des stratégies de traitement
+    \item \textbf{Lister} : Suivi des risques résiduels
+\end{enumerate}
+
+\subsection{Échelles d'évaluation}
+
+\subsubsection{Sévérité (Impact)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}clp{8cm}@{}}
+\toprule
+\textbf{Niveau} & \textbf{Libellé} & \textbf{Description} \\
+\midrule
+1 & Insignifiant & Impact négligeable, pas d'interruption de service \\
+2 & Mineur & Impact limité, interruption < 1 heure \\
+3 & Modéré & Impact significatif, interruption < 1 jour \\
+4 & Majeur & Impact grave, interruption > 1 jour, perte financière importante \\
+5 & Catastrophique & Survie de l'entreprise menacée \\
+\bottomrule
+\end{tabular}
+\caption{Échelle de sévérité}
+\end{table}
+
+\subsubsection{Probabilité (Occurrence)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}clp{8cm}@{}}
+\toprule
+\textbf{Niveau} & \textbf{Libellé} & \textbf{Fréquence estimée} \\
+\midrule
+1 & Rare & < 1\% par an \\
+2 & Peu probable & 1-10\% par an \\
+3 & Possible & 10-50\% par an \\
+4 & Probable & 50-90\% par an \\
+5 & Quasi certain & > 90\% par an \\
+\bottomrule
+\end{tabular}
+\caption{Échelle de probabilité}
+\end{table}
+
+\subsubsection{Détectabilité}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}clp{8cm}@{}}
+\toprule
+\textbf{Niveau} & \textbf{Libellé} & \textbf{Description} \\
+\midrule
+1 & Facile & Détection immédiate par monitoring \\
+2 & Détectable & Détection en quelques minutes/heures \\
+3 & Difficile & Détection en plusieurs heures/jours \\
+4 & Très difficile & Détection en semaines, souvent après impact \\
+5 & Impossible & Détection uniquement après incident majeur \\
+\bottomrule
+\end{tabular}
+\caption{Échelle de détectabilité}
+\end{table}
+
+\subsubsection{Catégories de conséquences}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}cl@{}}
+\toprule
+\textbf{Code} & \textbf{Type de conséquence} \\
+\midrule
+F & Perte financière matérielle \\
+L & Actions légales / amendes \\
+R & Atteinte à la réputation \\
+U & Perte de clients / utilisateurs \\
+C & Perte d'avantage concurrentiel \\
+K & Perte de savoir-faire / propriété intellectuelle \\
+I & Perte de confiance des parties prenantes \\
+S & Perte de service / violation SLA \\
+\bottomrule
+\end{tabular}
+\caption{Catégories de conséquences}
+\end{table}
+
+\subsection{Stratégies de traitement}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lp{10cm}@{}}
+\toprule
+\textbf{Stratégie} & \textbf{Description} \\
+\midrule
+Accepter & Le risque est accepté sans action supplémentaire \\
+Modifier & Des mesures sont mises en place pour réduire le risque \\
+Transférer & Le risque est transféré (assurance, sous-traitance) \\
+Éviter & L'activité génératrice du risque est abandonnée \\
+\bottomrule
+\end{tabular}
+\caption{Stratégies de traitement des risques}
+\end{table}
+
+% ============================================================
+% SECTION 3 : IDENTIFICATION DES ACTIFS
+% ============================================================
+\section{Identification des actifs critiques}
+
+\subsection{Infrastructure serveurs}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Équipement} & \textbf{Modèle} & \textbf{Qté} & \textbf{Coût (CHF)} \\
+\midrule
+Serveurs production & Dell PowerEdge R450 & 2 & 10'000 \\
+Serveurs backup & Dell PowerEdge T350 & 1 & 3'500 \\
+Serveurs Web/E-commerce & Dell PowerEdge R450 & 2 & 10'000 \\
+Serveurs Cloud Standard & Dell PowerEdge R450 & 3 & 12'000 \\
+Serveurs Cloud HA & Dell PowerEdge R650 & 2 & 16'000 \\
+\bottomrule
+\end{tabular}
+\caption{Infrastructure serveurs}
+\end{table}
+
+\subsection{Infrastructure réseau}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Équipement} & \textbf{Modèle} & \textbf{Qté} & \textbf{Coût (CHF)} \\
+\midrule
+Firewall & FortiGate 60F & 2 & 3'000 \\
+Switch managé & Cisco Catalyst 1000 24P & 4 & 3'200 \\
+Routeur & Cisco ISR 1100 & 2 & 4'000 \\
+Points d'accès WiFi & UniFi U6-Pro & 6 & 1'800 \\
+\bottomrule
+\end{tabular}
+\caption{Infrastructure réseau}
+\end{table}
+
+\subsection{Stockage}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{Équipement} & \textbf{Modèle} & \textbf{Qté} & \textbf{Coût (CHF)} \\
+\midrule
+NAS & Synology DS1522+ & 2 & 5'000 \\
+SAN & Dell PowerVault ME5 & 1 & 15'000 \\
+Lecteur LTO-9 & HPE StoreEver & 1 & 4'500 \\
+Cartouches LTO-9 WORM & 18TB (pack 10) & 2 & 2'400 \\
+\bottomrule
+\end{tabular}
+\caption{Infrastructure de stockage (compatible 3-2-1-1-0)}
+\end{table}
+
+\subsection{Données critiques}
+
+Les données suivantes ont été identifiées comme critiques :
+\begin{itemize}
+    \item \textbf{Données clients} : informations personnelles, contrats, historique
+    \item \textbf{Données RH} : informations employés, salaires, évaluations
+    \item \textbf{Données financières} : comptabilité, factures, paiements
+    \item \textbf{Données hébergées} : sites web et données des clients hébergés
+    \item \textbf{Code source} : développements internes et clients
+\end{itemize}
+
+% ============================================================
+% SECTION 4 : ANALYSE DES RISQUES
+% ============================================================
+\section{Analyse des risques}
+
+\subsection{Vue d'ensemble}
+
+L'analyse a permis d'identifier \textbf{20 risques} répartis dans les catégories suivantes :
+\begin{itemize}
+    \item Risques cyber : 7 risques
+    \item Risques techniques : 6 risques
+    \item Risques physiques : 4 risques
+    \item Risques humains/organisationnels : 3 risques
+\end{itemize}
+
+\subsection{Risques critiques (Top 10) avec évaluation des coûts}
+
+\begin{longtable}{@{}clccclr@{}}
+\toprule
+\textbf{ID} & \textbf{Risque} & \textbf{D} & \textbf{S} & \textbf{O} & \textbf{Niveau} & \textbf{Coût potentiel} \\
+\midrule
+\endhead
+R01 & Attaque Ransomware & 3 & 5 & 3 & \cellcolor{riskExtreme}\textcolor{white}{Extrême} & 120k -- 1.2M CHF \\
+R04 & Violation de données & 4 & 5 & 3 & \cellcolor{riskExtreme}\textcolor{white}{Extrême} & 120k -- 500k CHF \\
+R16 & Attaque e-commerce & 3 & 5 & 3 & \cellcolor{riskExtreme}\textcolor{white}{Extrême} & 50k -- 200k CHF \\
+R18 & Supply chain attack & 5 & 5 & 2 & \cellcolor{riskExtreme}\textcolor{white}{Extrême} & 100k -- 500k CHF \\
+R20 & Échec sauvegardes & 4 & 5 & 3 & \cellcolor{riskExtreme}\textcolor{white}{Extrême} & 50k -- 500k CHF \\
+R03 & Attaque DDoS & 2 & 4 & 4 & \cellcolor{riskHigh}Élevé & 10k -- 100k CHF \\
+R02 & Panne serveur & 2 & 4 & 3 & \cellcolor{riskHigh}Élevé & 10k -- 50k CHF \\
+R05 & Incendie salle serveurs & 2 & 5 & 2 & \cellcolor{riskHigh}Élevé & 150k -- 300k CHF \\
+R11 & Panne FAI & 1 & 4 & 3 & \cellcolor{riskHigh}Élevé & 5k -- 25k CHF \\
+R12 & Non-conformité RGPD & 3 & 4 & 3 & \cellcolor{riskHigh}Élevé & 46k -- 92k CHF \\
+\bottomrule
+\caption{Top 10 des risques par criticité avec coûts estimés}
+\end{longtable}
+
+\subsection{Priorisation argumentée des risques}
+
+La priorisation des risques repose sur trois critères principaux :
+
+\subsubsection{Critère 1 : Impact sur la continuité d'activité}
+
+Les risques \textbf{R01 (Ransomware)}, \textbf{R04 (Data Breach)} et \textbf{R20 (Échec sauvegardes)} sont classés en priorité maximale car ils peuvent entraîner un \textbf{arrêt total de l'activité} pendant plusieurs jours voire semaines. Pour une entreprise d'hébergement comme Superinfo, l'indisponibilité des services signifie :
+\begin{itemize}
+    \item Violation des SLA avec les clients hébergés
+    \item Perte de revenus directe (~9'200 CHF/jour ouvré)
+    \item Risque de résiliation de contrats
+\end{itemize}
+
+\subsubsection{Critère 2 : Impact financier direct}
+
+Le coût potentiel d'un incident a été évalué selon les statistiques du marché :
+\begin{itemize}
+    \item \textbf{Ransomware} : 120k-1.2M CHF (rançon + downtime + récupération)\textsuperscript{[1]}
+    \item \textbf{Data Breach} : 120k-500k CHF (amendes RGPD + procès + perte clients)\textsuperscript{[2]}
+    \item \textbf{Incendie} : 150k-300k CHF (remplacement matériel + perte données)
+\end{itemize}
+
+Ces montants représentent jusqu'à \textbf{50\% du chiffre d'affaires annuel}, ce qui justifie leur traitement prioritaire.
+
+\subsubsection{Critère 3 : Probabilité et tendance}
+
+Les attaques cyber (R01, R03, R04, R10, R16) sont priorisées car :
+\begin{itemize}
+    \item 43\% des PME ont subi une attaque en 2024\textsuperscript{[3]}
+    \item Les entreprises IT sont des cibles privilégiées (accès aux données de multiples clients)
+    \item La tendance est à la hausse (+10\% d'incidents par an)
+\end{itemize}
+
+\subsubsection{Synthèse de la priorisation}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{Priorité} & \textbf{Risques} & \textbf{Continuité} & \textbf{Financier} & \textbf{Probabilité} \\
+\midrule
+\cellcolor{riskExtreme}\textcolor{white}{1 - Critique} & R01, R04, R16, R20 & Très élevé & > 100k CHF & Possible \\
+\cellcolor{riskHigh}2 - Élevé & R02, R03, R05, R18 & Élevé & 50-150k CHF & Possible \\
+\cellcolor{riskMedium}3 - Modéré & R06, R11, R12, R13 & Modéré & 20-50k CHF & Possible \\
+\cellcolor{riskLow}\textcolor{white}{4 - Faible} & R07, R08, R09, R14, R15, R17, R19 & Faible & < 20k CHF & Peu probable \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse de la priorisation des risques}
+\end{table}
+
+\subsection{Détail des risques majeurs}
+
+\subsubsection{R01 -- Attaque Ransomware}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{4cm}p{10cm}@{}}
+\toprule
+\textbf{Champ} & \textbf{Description} \\
+\midrule
+Actif concerné & Infrastructure serveurs \\
+Scénario & Un employé ouvre une pièce jointe malveillante. Le ransomware se propage et chiffre les données des serveurs. \\
+Conséquences & F, R, U, S -- Perte financière (rançon 50k-500k CHF), arrêt de service (~25k CHF/h), perte de clients \\
+Évaluation & D=3, S=5, O=3 \\
+Coût estimé & 120'000 -- 1'240'000 CHF\textsuperscript{[1]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sources :}
+\begin{itemize}[noitemsep]
+    \item \href{https://purplesec.us/learn/average-cost-of-ransomware-attacks/}{PurpleSec -- Average Cost of Ransomware Attacks (2024)}
+    \item \href{https://www.huntress.com/ransomware-guide/cost-of-ransomware-attacks}{Huntress -- Cost of Ransomware Attacks}
+\end{itemize}
+
+\subsubsection{R04 -- Violation de données (Data Breach)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{4cm}p{10cm}@{}}
+\toprule
+\textbf{Champ} & \textbf{Description} \\
+\midrule
+Actif concerné & Base de données clients \\
+Scénario & Exploitation d'une vulnérabilité ou credentials compromis permettant l'accès aux données clients. \\
+Conséquences & F, L, R, U -- Amende RGPD (2-4\% CA = 46k-92k CHF), procès, perte confiance clients \\
+Évaluation & D=4, S=5, O=3 \\
+Coût estimé & 120'000 -- 500'000 CHF\textsuperscript{[2]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sources :}
+\begin{itemize}[noitemsep]
+    \item \href{https://www.ibm.com/reports/data-breach}{IBM -- Cost of a Data Breach Report 2024}
+    \item \href{https://www.securitymagazine.com/articles/101321-488m-was-the-average-cost-of-a-data-breach-in-2024}{Security Magazine -- Data Breach Cost 2024}
+\end{itemize}
+
+\subsubsection{R03 -- Attaque DDoS}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}p{4cm}p{10cm}@{}}
+\toprule
+\textbf{Champ} & \textbf{Description} \\
+\midrule
+Actif concerné & Services cloud et web \\
+Scénario & Attaque par déni de service ciblant les services d'hébergement, rendant indisponibles les sites clients. \\
+Conséquences & F, R, U, S -- Indisponibilité services (~25k CHF/h), violation SLA, perte de clients \\
+Évaluation & D=2, S=4, O=4 \\
+Coût estimé & 10'000 -- 100'000 CHF/incident\textsuperscript{[3]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sources :}
+\begin{itemize}[noitemsep]
+    \item \href{https://itic-corp.com/itic-2024-hourly-cost-of-downtime-report/}{ITIC -- Hourly Cost of Downtime 2024}
+    \item \href{https://www.erwoodgroup.com/blog/the-true-costs-of-downtime-in-2025-a-deep-dive-by-business-size-and-industry/}{Erwood Group -- True Costs of Downtime 2025}
+\end{itemize}
+
+\subsection{Liste complète des risques identifiés}
+
+\begin{longtable}{@{}clp{6cm}ccc@{}}
+\toprule
+\textbf{ID} & \textbf{Catégorie} & \textbf{Risque} & \textbf{D} & \textbf{S} & \textbf{O} \\
+\midrule
+\endhead
+R01 & Cyber & Attaque Ransomware & 3 & 5 & 3 \\
+R02 & Technique & Panne matérielle serveur & 2 & 4 & 3 \\
+R03 & Cyber & Attaque DDoS & 2 & 4 & 4 \\
+R04 & Cyber & Violation de données & 4 & 5 & 3 \\
+R05 & Physique & Incendie salle serveurs & 2 & 5 & 2 \\
+R06 & Technique & Perte/corruption de données & 2 & 4 & 3 \\
+R07 & Technique & Coupure de courant prolongée & 1 & 3 & 3 \\
+R08 & Physique & Cambriolage/vol de matériel & 2 & 3 & 2 \\
+R09 & Humain & Départ soudain personnel clé & 3 & 3 & 3 \\
+R10 & Cyber & Phishing/ingénierie sociale & 3 & 3 & 4 \\
+R11 & Technique & Panne FAI & 1 & 4 & 3 \\
+R12 & Organisation & Non-conformité RGPD/LPD & 3 & 4 & 3 \\
+R13 & Cyber & Exploitation vulnérabilité & 4 & 4 & 3 \\
+R14 & Technique & Surchauffe serveurs & 2 & 3 & 3 \\
+R15 & Humain & Erreur de configuration & 2 & 3 & 4 \\
+R16 & Cyber & Attaque e-commerce & 3 & 5 & 3 \\
+R17 & Humain & Indisponibilité du personnel & 2 & 3 & 2 \\
+R18 & Cyber & Supply chain attack & 5 & 5 & 2 \\
+R19 & Physique & Inondation sous-sol & 2 & 4 & 2 \\
+R20 & Technique & Échec des sauvegardes & 4 & 5 & 3 \\
+\bottomrule
+\caption{Liste complète des risques identifiés}
+\end{longtable}
+
+% ============================================================
+% SECTION 5 : STRATÉGIES DE TRAITEMENT
+% ============================================================
+\section{Stratégies de traitement}
+
+\subsection{Vue d'ensemble des stratégies}
+
+Tous les risques identifiés ont été traités avec la stratégie \textbf{Modify} (modification), combinée dans certains cas avec \textbf{Transfer} (assurance cyber).
+
+\subsection{Coût des mesures de mitigation}
+
+Le tableau suivant présente le coût estimé de chaque mesure de sécurité :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{6cm}rp{4cm}@{}}
+\toprule
+\textbf{Mesure de sécurité} & \textbf{Coût (CHF)} & \textbf{Risques couverts} \\
+\midrule
+\multicolumn{3}{l}{\textit{Investissement unique (CAPEX) -- Base}} \\
+\midrule
+Firewall FortiGate 60F (x2 HA) & 3'000 & R01, R03, R04, R13 \\
+Solution anti-DDoS Cloudflare Pro & 2'400/an & R03 \\
+NAS Synology backup (x2) & 5'000 & R01, R06, R20 \\
+UPS APC 3000VA (x2) & 5'000 & R07 \\
+Système extinction incendie & 8'000 & R05 \\
+Contrôle d'accès + caméras & 5'000 & R08 \\
+Climatisation redondante & 5'000 & R14 \\
+\midrule
+\multicolumn{3}{l}{\textit{+Option 3-2-1-1-0 (CAPEX)}} \\
+\midrule
+\textit{Lecteur LTO-9 + cartouches WORM} & \textit{6'900} & \textit{R01, R06, R18, R20} \\
+\midrule
+\multicolumn{3}{l}{\textit{Coûts récurrents (OPEX/an) -- Base}} \\
+\midrule
+EDR CrowdStrike (22 endpoints) & 1'100 & R01, R10, R13, R18 \\
+Backup cloud Acronis & 2'000 & R01, R05, R06, R19, R20 \\
+Assurance cyber & 5'000 & R01, R04, R05, R16 \\
+Formation sécurité (10 pers.) & 2'000 & R09, R10, R15 \\
+Audit sécurité annuel & 5'000 & R04, R12, R13, R16 \\
+Double connexion FAI & 2'400 & R11 \\
+Maintenance préventive & 3'000 & R02, R14 \\
+\midrule
+\multicolumn{3}{l}{\textit{+Option 3-2-1-1-0 (OPEX/an)}} \\
+\midrule
+\textit{Stockage cloud immuable (SOS)} & \textit{1'800} & \textit{R01, R06, R18, R20} \\
+\midrule
+\textbf{Total CAPEX sécurité (3-2-1)} & \textbf{33'400} & \\
+\textbf{Total CAPEX sécurité (3-2-1-1-0)} & \textbf{40'300} & \\
+\textbf{Total OPEX sécurité/an (3-2-1)} & \textbf{20'500} & \\
+\textbf{Total OPEX sécurité/an (3-2-1-1-0)} & \textbf{22'300} & \\
+\bottomrule
+\end{tabular}
+\caption{Coût des mesures de mitigation par risque}
+\end{table}
+
+\subsection{Analyse coût-bénéfice}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Élément} & \textbf{Sans protection} & \textbf{Avec protection} & \textbf{Réduction} \\
+\midrule
+Coût moyen incident/an & 150'000 CHF & 25'000 CHF & -83\% \\
+Probabilité incident majeur & 40\%/an & 10\%/an & -75\% \\
+Espérance de perte annuelle & 60'000 CHF & 2'500 CHF & -96\% \\
+\midrule
+Coût des mesures/an & 0 CHF & 27'180 CHF & -- \\
+\textbf{Bénéfice net/an} & -- & \textbf{+30'320 CHF} & -- \\
+\bottomrule
+\end{tabular}
+\caption{Analyse coût-bénéfice des mesures de sécurité}
+\end{table}
+
+L'investissement en sécurité est \textbf{rentabilisé} : le coût annuel des mesures (27'180 CHF) est inférieur à la réduction de l'espérance de perte (57'500 CHF), générant un bénéfice net de \textbf{30'320 CHF/an}.
+
+\subsection{Mesures de mitigation par risque}
+
+\begin{longtable}{@{}cp{5cm}p{7cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Risque} & \textbf{Actions de mitigation} \\
+\midrule
+\endhead
+R01 & Attaque Ransomware & Déployer EDR, segmentation réseau, backups 3-2-1-1-0 hors ligne, formation anti-phishing, assurance cyber \\
+R02 & Panne matérielle & RAID, serveurs redondants, contrat maintenance 4h, monitoring 24/7 \\
+R03 & Attaque DDoS & Solution anti-DDoS (Cloudflare), bande passante excédentaire, plan de réponse \\
+R04 & Violation de données & Chiffrement, MFA, audit sécurité annuel, WAF, SIEM, accès minimal \\
+R05 & Incendie & Extinction automatique gaz inerte, détecteurs, backup site distant, assurance \\
+R06 & Perte de données & Stratégie backup 3-2-1-1-0, tests restauration mensuels, réplication temps réel \\
+R07 & Coupure courant & UPS dimensionnés, générateur diesel, contrat prioritaire SIG \\
+R08 & Cambriolage & Alarme, contrôle accès badge, caméras, coffre-fort backups, chiffrement disques \\
+R09 & Départ personnel & Documentation, rotation tâches, redondance compétences, clause non-concurrence \\
+R10 & Phishing & Formation trimestrielle, MFA obligatoire, filtrage email, validation virements \\
+R11 & Panne FAI & Double connexion Internet (2 FAI), failover automatique, 4G backup \\
+R12 & Non-conformité RGPD & Audit conformité, DPO désigné, registre traitements, formation personnel \\
+R13 & Vulnérabilité & Patch management automatisé, scans mensuels, WAF, pentest annuel \\
+R14 & Surchauffe & Climatisation redondante, monitoring température 24/7, maintenance préventive \\
+R15 & Erreur configuration & Procédures documentées, environnement test, validation 4 yeux, backups avant changements \\
+R16 & Attaque e-commerce & Conformité PCI-DSS, WAF, audits, tokenisation paiements (Stripe) \\
+R17 & Indisponibilité personnel & Infrastructure télétravail, documentation, cross-training, PCA \\
+R18 & Supply chain attack & Vérification signatures, délai déploiement updates, monitoring comportemental \\
+R19 & Inondation & Détecteurs d'eau, surélévation équipements, pompe automatique, backup distant \\
+R20 & Échec sauvegardes & Monitoring backups, alertes échec, tests restauration mensuels \\
+\bottomrule
+\caption{Mesures de mitigation}
+\end{longtable}
+
+\subsection{Risques résiduels}
+
+Après application des mesures de mitigation, les risques résiduels sont significativement réduits :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}clcccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{\textbf{Avant}} & \multicolumn{3}{c}{\textbf{Après}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+\textbf{ID} & \textbf{Risque} & \textbf{D} & \textbf{S} & \textbf{O} & \textbf{D} & \textbf{S} & \textbf{O} \\
+\midrule
+R01 & Ransomware & 3 & 5 & 3 & 2 & 3 & 2 \\
+R04 & Data Breach & 4 & 5 & 3 & 2 & 3 & 2 \\
+R03 & DDoS & 2 & 4 & 4 & 1 & 2 & 3 \\
+R05 & Incendie & 2 & 5 & 2 & 1 & 3 & 1 \\
+R20 & Échec backup & 4 & 5 & 3 & 1 & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Évolution des risques critiques après traitement}
+\end{table}
+
+% ============================================================
+% SECTION 6 : INFRASTRUCTURE PROPOSÉE
+% ============================================================
+\section{Infrastructure proposée}
+
+\subsection{Architecture globale}
+
+L'infrastructure proposée répond aux exigences de sécurité et de haute disponibilité identifiées dans l'analyse de risques.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/architecture.png}
+    \caption{Architecture globale de l'infrastructure}
+\end{figure}
+
+\subsection{Correspondance Infrastructure -- Risques}
+
+Chaque composant de l'infrastructure a été choisi pour répondre à des risques spécifiques :
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{4.5cm}p{4cm}p{5cm}@{}}
+\toprule
+\textbf{Composant} & \textbf{Risques couverts} & \textbf{Justification} \\
+\midrule
+Double FAI (Swisscom + Init7) & R11 (Panne FAI) & Failover automatique, continuité Internet \\
+Firewall FortiGate HA & R01, R03, R04, R13 & IPS/IDS, filtrage, VPN sécurisé \\
+Cloudflare WAF/Anti-DDoS & R03, R16 & Protection périmétrique cloud \\
+Segmentation 10 VLANs & R01, R04 & Limitation propagation malware \\
+Cluster VMware vSphere & R02 & Haute disponibilité serveurs \\
+NAS répliqué + Cloud & R01, R06, R19, R20 & Backup 3-2-1-1-0, récupération \\
+UPS + Générateur & R07 & Continuité électrique \\
+Climatisation redondante & R14 & Protection surchauffe \\
+Extinction gaz inerte & R05 & Protection incendie \\
+Contrôle d'accès + Caméras & R08 & Sécurité physique \\
+EDR sur endpoints & R01, R10, R13, R18 & Détection menaces avancées \\
+Site DR Suisse & R05, R19 & Reprise après sinistre \\
+\bottomrule
+\end{tabular}
+\caption{Correspondance entre composants infrastructure et risques}
+\end{table}
+
+\subsection{Segmentation réseau}
+
+Une segmentation en 10 VLANs permet d'isoler les différentes zones et de limiter la propagation des menaces.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/vlans.png}
+    \caption{Segmentation réseau par VLANs}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{VLAN} & \textbf{Nom} & \textbf{Sous-réseau} & \textbf{Usage} \\
+\midrule
+10 & MGMT & 10.0.10.0/24 & Management équipements \\
+20 & SERVERS & 10.0.20.0/24 & Serveurs production \\
+30 & DMZ & 10.0.30.0/24 & Serveurs exposés \\
+40 & CLOUD-STD & 10.0.40.0/24 & Cloud standard \\
+50 & CLOUD-HA & 10.0.50.0/24 & Cloud haute disponibilité \\
+60 & ADMIN & 10.0.60.0/24 & Bureau administratif \\
+70 & CREATIVE & 10.0.70.0/24 & Openspace créatif \\
+80 & PRODUCTION & 10.0.80.0/24 & Openspace production \\
+90 & GUEST & 10.0.90.0/24 & WiFi invités (isolé) \\
+100 & BACKUP & 10.0.100.0/24 & Réseau backup (isolé) \\
+\bottomrule
+\end{tabular}
+\caption{Plan d'adressage des VLANs}
+\end{table}
+
+\subsection{Couches de sécurité}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/securite.png}
+    \caption{Architecture de sécurité multicouche}
+\end{figure}
+
+Les mesures de sécurité comprennent :
+\begin{itemize}
+    \item \textbf{Périmètre} : Cloudflare (WAF, Anti-DDoS), FortiGate en HA (IPS/IDS)
+    \item \textbf{Réseau} : Segmentation VLANs, règles firewall strictes
+    \item \textbf{Endpoints} : EDR (CrowdStrike/SentinelOne), chiffrement BitLocker
+    \item \textbf{Authentification} : MFA obligatoire, SSO Azure AD
+    \item \textbf{Données} : Chiffrement au repos et en transit (TLS 1.3)
+\end{itemize}
+
+\subsection{Haute disponibilité}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/ha.png}
+    \caption{Architecture haute disponibilité}
+\end{figure}
+
+L'infrastructure haute disponibilité comprend :
+\begin{itemize}
+    \item \textbf{Firewall} : Cluster FortiGate actif-passif
+    \item \textbf{Serveurs} : Cluster VMware vSphere avec vMotion/HA
+    \item \textbf{Stockage} : SAN avec réplication, NAS en réplication
+    \item \textbf{Internet} : Double FAI avec failover automatique
+    \item \textbf{Site DR} : Réplication asynchrone vers datacenter suisse
+\end{itemize}
+
+\subsection{Stratégies de sauvegarde : 3-2-1 vs 3-2-1-1-0}
+
+Deux stratégies de sauvegarde sont proposées selon le niveau de protection souhaité et le budget disponible.
+
+\subsubsection{Option A : Stratégie 3-2-1 (Standard)}
+
+La règle \textbf{3-2-1} est le standard de l'industrie pour la protection des données :
+\begin{itemize}
+    \item \textbf{3} copies des données (1 production + 2 sauvegardes)
+    \item \textbf{2} types de supports différents (disques NAS + cloud)
+    \item \textbf{1} copie hors site (datacenter Exoscale, Suisse)
+\end{itemize}
+
+\subsubsection{Option B : Stratégie 3-2-1-1-0 (Renforcée -- Recommandée)}
+
+La stratégie \textbf{3-2-1-1-0} représente l'évolution moderne adaptée aux menaces actuelles (ransomwares) :
+\begin{itemize}
+    \item \textbf{3} copies des données (1 production + 2 sauvegardes)
+    \item \textbf{2} types de supports différents (disques + cloud + bandes LTO)
+    \item \textbf{1} copie hors site (datacenter suisse Exoscale)
+    \item \textbf{1} copie déconnectée/immuable (air-gapped LTO WORM ou cloud immuable)
+    \item \textbf{0} erreur lors des tests de restauration (validation continue obligatoire)
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/backup.png}
+    \caption{Architecture de sauvegarde 3-2-1-1-0}
+\end{figure}
+
+\subsubsection{Comparaison des deux stratégies}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{4cm}cc@{}}
+\toprule
+\textbf{Critère} & \textbf{3-2-1 (Standard)} & \textbf{3-2-1-1-0 (Renforcée)} \\
+\midrule
+Protection ransomware & Moyenne & \textbf{Excellente} \\
+Copie immuable & Non & \textbf{Oui (LTO WORM)} \\
+Copie air-gapped & Non & \textbf{Oui} \\
+Tests restauration & Optionnels & \textbf{Obligatoires} \\
+Conformité RGPD/LPD & Oui & \textbf{Oui+} \\
+\midrule
+\multicolumn{3}{l}{\textit{Équipements requis}} \\
+\midrule
+NAS Synology DS1522+ (x2) & 5'000 CHF & 5'000 CHF \\
+Backup cloud Acronis/an & 2'000 CHF & 2'000 CHF \\
+Lecteur LTO-9 HPE StoreEver\textsuperscript{1} & -- & 4'500 CHF \\
+Cartouches LTO-9 WORM (x20)\textsuperscript{2} & -- & 2'400 CHF \\
+Cloud immuable Exoscale SOS/an\textsuperscript{3} & -- & 1'800 CHF \\
+\midrule
+\textbf{CAPEX supplémentaire} & \textbf{0 CHF} & \textbf{+6'900 CHF} \\
+\textbf{OPEX supplémentaire/an} & \textbf{0 CHF} & \textbf{+1'800 CHF} \\
+\bottomrule
+\end{tabular}
+\caption{Comparaison des stratégies de sauvegarde}
+\end{table}
+
+\footnotesize
+\textsuperscript{1} Source : HPE Store, prix indicatif 2024 (\url{https://buy.hpe.com})\\
+\textsuperscript{2} Source : Insight, LTO-9 WORM ~120 CHF/cartouche (\url{https://www.insight.com})\\
+\textsuperscript{3} Source : Exoscale SOS Object Storage (\url{https://www.exoscale.com/pricing/})
+\normalsize
+
+\vspace{0.5cm}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Type} & \textbf{Fréquence} & \textbf{Rétention} & \textbf{Destination} \\
+\midrule
+Incrémental & Horaire & 7 jours & NAS local \\
+Différentiel & Quotidien (2h00) & 30 jours & NAS + Cloud \\
+Complet & Hebdomadaire & 12 mois & Cloud (+ LTO si 3-2-1-1-0) \\
+\bottomrule
+\end{tabular}
+\caption{Planning des sauvegardes (commun aux deux stratégies)}
+\end{table}
+
+\textbf{Objectifs RPO/RTO :}
+\begin{itemize}
+    \item \textbf{RPO} (Recovery Point Objective) : 1 heure pour données critiques
+    \item \textbf{RTO} (Recovery Time Objective) : 4 heures pour services critiques
+\end{itemize}
+
+\textbf{Recommandation :} La stratégie \textbf{3-2-1-1-0} est fortement recommandée malgré le surcoût (+6'900 CHF CAPEX, +1'800 CHF/an OPEX) car elle offre une protection contre les ransomwares modernes qui ciblent spécifiquement les sauvegardes en ligne. Le coût additionnel représente moins de 5\% du budget IT total.
+
+% ============================================================
+% SECTION 7 : ANALYSE FINANCIÈRE
+% ============================================================
+\section{Analyse financière}
+
+\subsection{Investissement initial (CAPEX)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Catégorie} & \textbf{Base} & \textbf{+3-2-1-1-0} & \textbf{Source} \\
+\midrule
+Serveurs (10 unités)\textsuperscript{1} & 52'500 & -- & Dell.com \\
+Stockage NAS + SAN\textsuperscript{2} & 20'000 & -- & Synology/Dell \\
+Lecteur LTO-9 HPE\textsuperscript{3} & -- & +4'500 & HPE Store \\
+Cartouches LTO-9 WORM\textsuperscript{4} & -- & +2'400 & Insight \\
+Réseau (firewalls, switches)\textsuperscript{5} & 12'200 & -- & Fortinet/Cisco \\
+UPS + Climatisation\textsuperscript{6} & 10'000 & -- & APC \\
+Sécurité physique & 5'000 & -- & Devis local \\
+Postes de travail\textsuperscript{7} & 29'400 & -- & Dell.com \\
+\midrule
+\textbf{Total CAPEX Option 3-2-1} & \multicolumn{2}{c}{\textbf{129'100 CHF}} & \\
+\textbf{Total CAPEX Option 3-2-1-1-0} & \multicolumn{2}{c}{\textbf{136'000 CHF}} & \\
+\bottomrule
+\end{tabular}
+\caption{Investissement initial selon stratégie de backup}
+\end{table}
+
+\footnotesize
+\textsuperscript{1} Dell PowerEdge R450/T350/R650 -- \url{https://www.dell.com/servers}\\
+\textsuperscript{2} Synology DS1522+ ~2'500 CHF, Dell PowerVault ME5 ~15'000 CHF\\
+\textsuperscript{3} HPE StoreEver LTO-9 -- \url{https://buy.hpe.com/ch/fr/storage}\\
+\textsuperscript{4} LTO-9 WORM 18TB ~120 CHF/unité -- \url{https://www.insight.com}\\
+\textsuperscript{5} FortiGate 60F ~1'500 CHF, Cisco Catalyst ~800 CHF -- \url{https://www.fortinet.com}, \url{https://www.cisco.com}\\
+\textsuperscript{6} APC Smart-UPS 3000VA ~2'500 CHF -- \url{https://www.apc.com}\\
+\textsuperscript{7} Dell OptiPlex ~1'200 CHF, Latitude ~1'500 CHF -- \url{https://www.dell.com}
+\normalsize
+
+\subsection{Coûts récurrents (OPEX)}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Catégorie} & \textbf{Base/an} & \textbf{+3-2-1-1-0} & \textbf{Source} \\
+\midrule
+Licences logiciels\textsuperscript{1} & 15'000 & -- & Microsoft/SAP \\
+Sécurité EDR\textsuperscript{2} & 2'300 & -- & CrowdStrike \\
+Backup cloud Acronis\textsuperscript{3} & 3'000 & -- & Acronis \\
+Cloud immuable Exoscale\textsuperscript{4} & -- & +1'800 & Exoscale \\
+Connexion Internet (2 FAI) & 4'800 & -- & Swisscom/Salt \\
+Maintenance matériel & 8'000 & -- & Contrats \\
+Assurance cyber\textsuperscript{5} & 5'000 & -- & Zurich/AXA \\
+Formation sécurité & 2'000 & -- & SANS/local \\
+\midrule
+\textbf{Total OPEX Option 3-2-1} & \multicolumn{2}{c}{\textbf{40'100 CHF/an}} & \\
+\textbf{Total OPEX Option 3-2-1-1-0} & \multicolumn{2}{c}{\textbf{41'900 CHF/an}} & \\
+\bottomrule
+\end{tabular}
+\caption{Coûts annuels récurrents selon stratégie de backup}
+\end{table}
+
+\footnotesize
+\textsuperscript{1} Microsoft 365 Business ~270 CHF/user/an -- \url{https://www.microsoft.com/microsoft-365}\\
+\textsuperscript{2} CrowdStrike Falcon ~50 CHF/endpoint/an -- \url{https://www.crowdstrike.com}\\
+\textsuperscript{3} Acronis Cyber Protect -- \url{https://www.acronis.com/products/cloud/}\\
+\textsuperscript{4} Exoscale SOS ~0.02 CHF/GB/mois -- \url{https://www.exoscale.com/pricing/}\\
+\textsuperscript{5} Primes cyber-assurance PME Suisse -- \url{https://www.zurich.ch/fr/entreprises}
+\normalsize
+
+\subsection{Comparaison budgétaire des deux options}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Élément} & \textbf{Option 3-2-1} & \textbf{Option 3-2-1-1-0} \\
+\midrule
+CAPEX total & 129'100 CHF & 136'000 CHF \\
+CAPEX amorti sur 5 ans & 25'820 CHF/an & 27'200 CHF/an \\
+OPEX annuel & 40'100 CHF/an & 41'900 CHF/an \\
+\midrule
+\textbf{Coût total annuel} & \textbf{65'920 CHF} & \textbf{69'100 CHF} \\
+\midrule
+Budget IT disponible & 200'000 CHF & 200'000 CHF \\
+\textbf{Marge disponible} & \textbf{134'080 CHF} & \textbf{130'900 CHF} \\
+\midrule
+\textit{Surcoût vs option standard} & -- & \textit{+3'180 CHF/an} \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse budgétaire comparative}
+\end{table}
+
+\textbf{Analyse :}
+\begin{itemize}
+    \item L'\textbf{Option 3-2-1} (standard) coûte \textbf{65'920 CHF/an} et offre une protection adéquate.
+    \item L'\textbf{Option 3-2-1-1-0} (renforcée) coûte \textbf{69'100 CHF/an} (+4.8\%) mais offre une protection supérieure contre les ransomwares grâce aux copies immuables et air-gapped.
+\end{itemize}
+
+\textbf{Recommandation :} Compte tenu du coût moyen d'une attaque ransomware (50'000-500'000 CHF selon IBM Security 2024), l'investissement supplémentaire de 3'180 CHF/an pour la stratégie 3-2-1-1-0 est largement justifié. Les deux options restent confortablement dans le budget IT disponible.
+
+\subsection{Retour sur investissement}
+
+Le coût d'un incident majeur non mitigé peut être estimé à :
+\begin{itemize}
+    \item Ransomware : 120'000 -- 1'240'000 CHF
+    \item Data breach : 120'000 -- 500'000 CHF
+    \item Downtime prolongé : 25'000 CHF/heure
+\end{itemize}
+
+L'investissement annuel de ~66'000 CHF en infrastructure sécurisée représente donc une \textbf{fraction du coût d'un seul incident majeur}, justifiant pleinement les mesures proposées.
+
+% ============================================================
+% SECTION 8 : CONFORMITÉ
+% ============================================================
+\section{Conformité réglementaire}
+
+\subsection{RGPD / LPD}
+
+L'infrastructure intègre les exigences du Règlement Général sur la Protection des Données (RGPD) et de la Loi fédérale sur la Protection des Données (LPD) :
+
+\begin{itemize}
+    \item Registre des traitements documenté
+    \item DPO (Data Protection Officer) désigné (externe)
+    \item Politique de confidentialité publiée
+    \item Procédures de réponse aux demandes d'accès
+    \item Chiffrement des données personnelles
+    \item Journalisation des accès
+\end{itemize}
+
+\subsection{PCI-DSS}
+
+Pour les activités e-commerce, la conformité PCI-DSS est assurée par :
+\begin{itemize}
+    \item \textbf{Pas de stockage} de données de cartes bancaires
+    \item Utilisation d'une \textbf{passerelle externe} (Stripe)
+    \item Scans de vulnérabilité trimestriels
+    \item WAF actif sur la plateforme e-commerce
+\end{itemize}
+
+% ============================================================
+% SECTION 9 : CONCLUSION
+% ============================================================
+\section{Conclusion}
+
+\subsection{Synthèse}
+
+Cette analyse de risques a permis d'identifier \textbf{20 risques} impactant les systèmes d'information de Superinfo, avec une attention particulière aux menaces cyber (ransomware, DDoS, data breach) qui représentent les risques les plus critiques.
+
+L'infrastructure proposée répond aux enjeux identifiés :
+\begin{itemize}
+    \item \textbf{Sécurité multicouche} : Cloudflare, FortiGate, EDR, WAF
+    \item \textbf{Haute disponibilité} : Redondance à tous les niveaux
+    \item \textbf{Résilience} : Stratégie backup 3-2-1-1-0, site DR
+    \item \textbf{Conformité} : RGPD, LPD, PCI-DSS
+\end{itemize}
+
+\subsection{Recommandations}
+
+\begin{enumerate}
+    \item \textbf{Priorité haute} : Déployer immédiatement les solutions anti-ransomware et backup
+    \item \textbf{Priorité moyenne} : Mettre en place le site DR et les tests de restauration
+    \item \textbf{Priorité standard} : Formation continue du personnel à la cybersécurité
+    \item \textbf{Suivi} : Révision annuelle de l'analyse de risques
+\end{enumerate}
+
+\subsection{Prochaines étapes}
+
+\begin{enumerate}
+    \item Validation du budget par la direction
+    \item Lancement des appels d'offres fournisseurs
+    \item Déploiement par phases (3-6 mois)
+    \item Tests de PRA et formation équipes
+\end{enumerate}
+
+\vspace{1cm}
+
+\noindent\textit{Cette analyse sera révisée annuellement ou lors de tout changement significatif de l'environnement de l'entreprise.}
+
+% ============================================================
+% BIBLIOGRAPHIE
+% ============================================================
+\newpage
+\section{Bibliographie et sources}
+
+\subsection{Rapports et études}
+
+\begin{enumerate}[label={[\arabic*]}]
+    \item IBM Security, « Cost of a Data Breach Report 2024 », 2024. \\
+    \url{https://www.ibm.com/reports/data-breach}
+
+    \item ITIC, « 2024 Hourly Cost of Downtime Report », 2024. \\
+    \url{https://itic-corp.com/itic-2024-hourly-cost-of-downtime-report/}
+
+    \item PurpleSec, « Average Cost of Ransomware Attacks », 2024. \\
+    \url{https://purplesec.us/learn/average-cost-of-ransomware-attacks/}
+
+    \item Verizon, « Data Breach Investigations Report 2024 », 2024. \\
+    \url{https://www.verizon.com/business/resources/reports/dbir/}
+
+    \item Erwood Group, « The True Costs of Downtime in 2025 », 2025. \\
+    \url{https://www.erwoodgroup.com/blog/the-true-costs-of-downtime-in-2025-a-deep-dive-by-business-size-and-industry/}
+
+    \item Huntress, « Cost of Ransomware Attacks for Businesses », 2024. \\
+    \url{https://www.huntress.com/ransomware-guide/cost-of-ransomware-attacks}
+
+    \item Security Magazine, « Average cost of a data breach in 2024 », 2024. \\
+    \url{https://www.securitymagazine.com/articles/101321-488m-was-the-average-cost-of-a-data-breach-in-2024}
+
+    \item NinjaOne, « SMB Cybersecurity Statistics for 2025 », 2025. \\
+    \url{https://www.ninjaone.com/blog/smb-cybersecurity-statistics/}
+
+    \item Acronis, « The cost of ransomware: Why every business pays », 2025. \\
+    \url{https://www.acronis.com/en/blog/posts/cost-of-ransomware/}
+
+    \item Astra Security, « Small Business Cyber Attack Statistics 2025 », 2025. \\
+    \url{https://www.getastra.com/blog/security-audit/small-business-cyber-attack-statistics/}
+\end{enumerate}
+
+\subsection{Documentation technique}
+
+\begin{enumerate}[label={[\arabic*]}, resume]
+    \item Fortinet, « Network Firewall Pricing », 2024. \\
+    \url{https://www.fortinet.com/products/network-firewall-pricing}
+
+    \item Dell Technologies, « PowerEdge Servers », 2024. \\
+    \url{https://www.dell.com/en-us/shop/servers}
+
+    \item Synology, « DiskStation DS1522+ », 2024. \\
+    \url{https://www.synology.com/en-us/products/DS1522+}
+
+    \item Acronis, « Cyber Protect Cloud Pricing », 2024. \\
+    \url{https://www.acronis.com/en/products/cloud/cyber-protect/pricing/}
+\end{enumerate}
+
+\subsection{Réglementation}
+
+\begin{enumerate}[label={[\arabic*]}, resume]
+    \item RGPD -- Règlement (UE) 2016/679 \\
+    \url{https://gdpr.eu/}
+
+    \item LPD -- Loi fédérale sur la protection des données (Suisse) \\
+    \url{https://www.admin.ch/opc/fr/classified-compilation/20222043/index.html}
+
+    \item PCI DSS -- Payment Card Industry Data Security Standard \\
+    \url{https://www.pcisecuritystandards.org/}
+\end{enumerate}
+
+% ============================================================
+% ANNEXES
+% ============================================================
+\newpage
+\appendix
+\section*{Annexes}
+\addcontentsline{toc}{section}{Annexes}
+
+\subsection*{Annexe A : Matrice de criticité des risques}
+\addcontentsline{toc}{subsection}{Annexe A : Matrice de criticité}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}l|ccccc@{}}
+\toprule
+\textbf{Probabilité $\backslash$ Impact} & \textbf{1-Insignif.} & \textbf{2-Mineur} & \textbf{3-Modéré} & \textbf{4-Majeur} & \textbf{5-Catastroph.} \\
+\midrule
+\textbf{5-Quasi certain} & \cellcolor{riskMedium}Modéré & \cellcolor{riskHigh}Élevé & \cellcolor{riskHigh}Élevé & \cellcolor{riskExtreme}\textcolor{white}{Extrême} & \cellcolor{riskExtreme}\textcolor{white}{Extrême} \\
+\textbf{4-Probable} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskMedium}Modéré & \cellcolor{riskHigh}Élevé & \cellcolor{riskHigh}Élevé & \cellcolor{riskExtreme}\textcolor{white}{Extrême} \\
+\textbf{3-Possible} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskMedium}Modéré & \cellcolor{riskMedium}Modéré & \cellcolor{riskHigh}Élevé & \cellcolor{riskExtreme}\textcolor{white}{Extrême} \\
+\textbf{2-Peu probable} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskMedium}Modéré & \cellcolor{riskMedium}Modéré & \cellcolor{riskHigh}Élevé \\
+\textbf{1-Rare} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskLow}\textcolor{white}{Faible} & \cellcolor{riskMedium}Modéré & \cellcolor{riskMedium}Modéré \\
+\bottomrule
+\end{tabular}
+\caption{Matrice de criticité Probabilité × Impact}
+\end{table}
+
+\subsection*{Annexe B : Inventaire détaillé des équipements}
+\addcontentsline{toc}{subsection}{Annexe B : Inventaire équipements}
+
+\begin{longtable}{@{}p{4cm}p{4cm}rr@{}}
+\toprule
+\textbf{Catégorie} & \textbf{Équipement} & \textbf{Qté} & \textbf{Total (CHF)} \\
+\midrule
+\endhead
+\multirow{5}{*}{Serveurs} & Dell PowerEdge R450 (Prod) & 2 & 10'000 \\
+& Dell PowerEdge T350 (Backup) & 1 & 3'500 \\
+& Dell PowerEdge R450 (Web) & 2 & 10'000 \\
+& Dell PowerEdge R450 (Cloud Std) & 3 & 12'000 \\
+& Dell PowerEdge R650 (Cloud HA) & 2 & 16'000 \\
+\midrule
+\multirow{2}{*}{Stockage (base)} & Synology DS1522+ & 2 & 5'000 \\
+& Dell PowerVault ME5 & 1 & 15'000 \\
+\midrule
+\multirow{2}{*}{\textit{+Option 3-2-1-1-0}} & \textit{HPE StoreEver LTO-9} & \textit{1} & \textit{4'500} \\
+& \textit{Cartouches LTO-9 WORM} & \textit{20} & \textit{2'400} \\
+\midrule
+\multirow{4}{*}{Réseau} & FortiGate 60F & 2 & 3'000 \\
+& Cisco Catalyst 1000 24P & 4 & 3'200 \\
+& Cisco ISR 1100 & 2 & 4'000 \\
+& UniFi U6-Pro & 6 & 1'800 \\
+\midrule
+\multirow{2}{*}{Alimentation} & APC Smart-UPS 3000VA & 2 & 5'000 \\
+& Climatisation & 1 & 5'000 \\
+\midrule
+\multirow{2}{*}{Sécurité} & Contrôle d'accès & 1 & 3'000 \\
+& Caméras surveillance & 4 & 2'000 \\
+\midrule
+\multirow{3}{*}{Postes} & Dell OptiPlex (PC) & 12 & 14'400 \\
+& Dell Latitude (Laptop) & 10 & 15'000 \\
+& Imprimantes MFP & 3 & 6'000 \\
+\midrule
+& \textbf{TOTAL CAPEX (Option 3-2-1)} & & \textbf{129'100} \\
+& \textbf{TOTAL CAPEX (Option 3-2-1-1-0)} & & \textbf{136'000} \\
+\bottomrule
+\caption{Inventaire détaillé CAPEX (équipements 3-2-1-1-0 en italique)}
+\end{longtable}
+
+\subsection*{Annexe C : Planning de sauvegarde détaillé}
+\addcontentsline{toc}{subsection}{Annexe C : Planning sauvegarde}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Données} & \textbf{RPO} & \textbf{RTO} & \textbf{Fréquence} & \textbf{Rétention} \\
+\midrule
+Bases de données & 1h & 2h & Horaire & 7 jours \\
+Données clients hébergés & 1h & 4h & Horaire & 30 jours \\
+Serveurs virtuels & 4h & 4h & 4x/jour & 14 jours \\
+Données bureautiques & 24h & 8h & Quotidien & 30 jours \\
+Configuration réseau & 24h & 1h & Quotidien & 90 jours \\
+Archives & 7j & 24h & Hebdo & 12 mois \\
+\bottomrule
+\end{tabular}
+\caption{Politique de sauvegarde par type de données}
+\end{table}
+
+\subsection*{Annexe D : Contacts d'urgence}
+\addcontentsline{toc}{subsection}{Annexe D : Contacts d'urgence}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Rôle} & \textbf{Contact} & \textbf{Téléphone} \\
+\midrule
+Responsable IT & [À compléter] & [À compléter] \\
+DPO externe & [À compléter] & [À compléter] \\
+Support FortiGate & Fortinet TAC & +41 XX XXX XX XX \\
+Assurance cyber & [Assureur] & [À compléter] \\
+CERT national & NCSC & \url{https://www.ncsc.admin.ch} \\
+\bottomrule
+\end{tabular}
+\caption{Contacts d'urgence}
+\end{table}
+
+\vspace{2cm}
+
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}\\[0.5cm]
+\textit{Fin du document}\\[0.3cm]
+{\small Document généré le \today}
+\end{center}
+
+\end{document}

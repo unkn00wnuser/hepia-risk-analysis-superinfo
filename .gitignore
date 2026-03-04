@@ -1,0 +1,8 @@
+node_modules/
+venv/
+.DS_Store
+.claude/
+*.aux
+*.log
+*.out
+*.toc
